@@ -1,0 +1,7 @@
+dist/
+toolbox/PluginLoader
+toolbox/runtime.whl
+*.log
+*.zip
+__pycache__/
+.DS_Store

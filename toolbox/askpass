@@ -1,0 +1,2 @@
+#!/bin/bash
+exec zenity --password --title='SteamOS 管理密码 · STEAM + X 调出键盘'

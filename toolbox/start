@@ -1,0 +1,16 @@
+#!/bin/bash
+set -eu
+cd "$HOME/.local/share/deck-toolbox"
+umask 077
+export SUDO_ASKPASS="$PWD/askpass"
+if [[ ${1:-menu} == check ]] || [[ ${1:-menu} == desktop ]]; then
+    if [[ $1 == desktop ]]; then shift; fi
+    exec /usr/bin/python3 -I "$PWD/app.py" "$@"
+fi
+if [[ ${XDG_CURRENT_DESKTOP:-} == *gamescope* || -n ${SteamGameId:-} || -n ${SteamAppId:-} || -n ${GAMESCOPE_WAYLAND_DISPLAY:-} || ${DECK_GAME_UI:-0} == 1 ]]; then
+    export SDL_VIDEO_MINIMIZE_ON_FOCUS_LOSS=0
+    if /usr/bin/python3 -I -B "$PWD/game.py" "$@" >>"$PWD/handheld.log" 2>&1; then exit 0; fi
+    zenity --error --text='手柄界面启动异常，请在桌面模式打开工具箱。日志位于 ~/.local/share/deck-toolbox/handheld.log。'
+    exit 1
+fi
+exec /usr/bin/python3 -I "$PWD/app.py" "$@"
